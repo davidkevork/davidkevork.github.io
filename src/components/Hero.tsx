@@ -1,113 +1,81 @@
-import React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { FC } from "react";
+import Assistant from "./Assistant";
+import Town from "./Town";
+import { QUICK, type QuickAnswer } from "../data/quickAnswers";
+import { TOWN, type TownKey } from "../data/town";
+import { useAiAssistant } from "../hooks/useAiAssistant";
+import { useTown } from "../hooks/useTown";
+import { placeFor } from "../lib/places";
 
-const heroStack = [
-  "React",
-  "TypeScript",
-  "Go",
-  "Node.js",
-  "AWS",
-  "Serverless",
-  "Microservices",
-  "CI/CD",
-];
+/* The hero orchestrates the assistant and the town: quick answers and
+   landmark presses both drive showAnswer (reply + coin visit), and AI
+   questions highlight the building they're about. */
+const Hero: FC = () => {
+  const [activeTab, setActiveTab] = useState<"quick" | "ai">("quick");
+  const [current, setCurrent] = useState<{ question: string; answer: string; selected: number | null }>(
+    () => ({ question: QUICK[0].question, answer: QUICK[0].answer, selected: 0 }),
+  );
 
-const Hero: React.FC = () => {
+  /* handleLandmark is needed by useTown before showAnswer exists, so it
+     goes through a ref that's filled right after. */
+  const showAnswerRef = useRef<
+    (question: string, answer: string, landmark?: TownKey, selected?: number | null) => void
+  >(() => {});
+
+  const handleLandmark = useCallback((key: TownKey) => {
+    setActiveTab("quick");
+    showAnswerRef.current(TOWN[key].name, TOWN[key].text, key, null);
+  }, []);
+
+  const { containerRef, visit } = useTown(handleLandmark);
+
+  const showAnswer = useCallback(
+    (question: string, answer: string, landmark?: TownKey, selected: number | null = null) => {
+      setCurrent({ question, answer, selected });
+      if (landmark) visit(landmark);
+    },
+    [visit],
+  );
+  useEffect(() => {
+    showAnswerRef.current = showAnswer;
+  }, [showAnswer]);
+
+  /* Land on the first quick answer with InDebted highlighted. */
+  useEffect(() => {
+    showAnswer(QUICK[0].question, QUICK[0].answer, QUICK[0].landmark, 0);
+  }, [showAnswer]);
+
+  const handleQuestionSelect = useCallback(
+    (qa: QuickAnswer, index: number) => showAnswer(qa.question, qa.answer, qa.landmark, index),
+    [showAnswer],
+  );
+
+  const handleAiAsk = useCallback((text: string) => visit(placeFor(text)), [visit]);
+  const ai = useAiAssistant(handleAiAsk);
+
   return (
-    <header
-      id="top"
-      className="relative z-[1] min-h-screen flex flex-col items-center justify-center text-center overflow-hidden"
-      style={{ padding: "120px 24px 80px" }}
-    >
-      <div
-        className="absolute inset-0 z-[1] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 50% 42%, transparent, rgba(11,9,7,.55) 78%, #0b0907 100%)",
-        }}
-      />
-
-      <div className="relative z-[2] max-w-[980px] flex flex-col items-center">
-        <div
-          className="inline-flex items-center gap-[10px] rounded-full font-mono text-[11.5px] tracking-[1.5px] text-text-3 mb-[30px]"
-          style={{
-            padding: "7px 15px",
-            border: "1px solid var(--line-strong)",
-            background: "var(--surface-raised)",
-            backdropFilter: "blur(8px)",
-          }}
-        >
-          <span
-            className="w-[7px] h-[7px] rounded-full bg-accent"
-            style={{
-              boxShadow: "0 0 10px var(--color-accent)",
-              animation: "dk-pulse 2.4s ease-in-out infinite",
-            }}
+    <section className="hero" id="overview">
+      <div className="inner">
+        <div className="intro">
+          <h1>David Kevork builds software that handles money.</h1>
+          <p>
+            Software engineer at InDebted in Melbourne, working with Go, TypeScript and AWS. Also
+            the creator of TrackMyLang.
+          </p>
+        </div>
+        <div className="stage">
+          <Assistant
+            activeTab={activeTab}
+            onSelectTab={setActiveTab}
+            current={current}
+            onQuestionSelect={handleQuestionSelect}
+            ai={ai}
           />
-          MELBOURNE · AUSTRALIA
-        </div>
-
-        <h1
-          className="font-display font-bold text-ink"
-          style={{
-            lineHeight: 0.95,
-            letterSpacing: "-.035em",
-            fontSize: "clamp(50px,9vw,124px)",
-            marginBottom: 8,
-          }}
-        >
-          <span className="block">Software engineer.</span>
-          <span className="block text-accent">Cloud-native.</span>
-          <span className="block">Product-minded.</span>
-        </h1>
-
-        <p
-          className="text-text-2"
-          style={{
-            maxWidth: 620,
-            margin: "26px auto 0",
-            fontSize: "clamp(15px,1.7vw,18.5px)",
-            lineHeight: 1.65,
-          }}
-        >
-          I'm <span className="text-ink">David Kevork</span> — a software engineer
-          building scalable systems, cloud architecture, and modern product engineering
-          across payments, fintech, and high-throughput platforms.
-        </p>
-
-        <div className="flex flex-wrap gap-[14px] justify-center mt-10">
-          <a href="#experience" className="dk-btn">
-            View experience<span style={{ fontSize: 16 }}>→</span>
-          </a>
-          <a href="#contact" className="dk-btn-ghost">
-            Contact me
-          </a>
-        </div>
-
-        <div className="flex flex-wrap gap-[10px] justify-center mt-[46px]">
-          {heroStack.map((t) => (
-            <span key={t} className="dk-chip">
-              {t}
-            </span>
-          ))}
+          <Town containerRef={containerRef} />
         </div>
       </div>
-
-      <a
-        href="#about"
-        className="dk-hero-scroll absolute bottom-[30px] left-1/2 -translate-x-1/2 z-[2] flex flex-col items-center gap-2 font-mono text-[10px] tracking-[2px] text-muted"
-      >
-        SCROLL
-        <span
-          className="relative w-[22px] h-[34px] rounded-[12px] flex justify-center pt-[6px]"
-          style={{ border: "1px solid var(--line-strong)" }}
-        >
-          <span
-            className="w-[3px] h-[7px] rounded-[2px] bg-accent"
-            style={{ animation: "dk-scrolldot 1.8s ease-in-out infinite" }}
-          />
-        </span>
-      </a>
-    </header>
+    </section>
   );
 };
 

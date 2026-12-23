@@ -1,34 +1,32 @@
-import React from "react";
-import SiteBackground from "./components/SiteBackground";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import Certifications from "./components/Certifications";
+import type { FC } from "react";
 import Contact from "./components/Contact";
+import Experience from "./components/Experience";
+import Hero from "./components/Hero";
+import SiteHeader from "./components/SiteHeader";
+import Skills from "./components/Skills";
+import Statement from "./components/Statement";
+import Work from "./components/Work";
+import { useHashView } from "./hooks/useHashView";
 
-const App: React.FC = () => {
+/* All sections stay mounted: Overview vs Statement is CSS-only, driven
+   by body[data-view] set in useHashView. */
+const App: FC = () => {
+  const view = useHashView();
   return (
-    <div
-      id="dk-root"
-      className="relative w-full min-h-screen bg-bg"
-      style={{
-        background:
-          "radial-gradient(1200px 800px at 50% -10%, #15110a, #0b0907 60%)",
-      }}
-    >
-      {/* Fixed, site-wide ambient background — calm accent glow + grid + grain */}
-      <SiteBackground />
-
-      <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Certifications />
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <SiteHeader view={view} />
+      <main id="main">
+        <Hero />
+        <Work />
+        <Experience />
+        <Skills />
+        <Statement />
+      </main>
       <Contact />
-    </div>
+    </>
   );
 };
 

@@ -4,11 +4,22 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" sizes="36x36" href="/icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0907" />
+    <meta name="theme-color" content="#b5d9ee" />
     <link rel="canonical" href="https://davidkevork.com/" />
     <meta
       name="description"
-      content="David Kevork — software engineer building scalable systems, cloud architecture, and modern product engineering across payments, fintech, and high-throughput platforms."
+      content="David Kevork is a software engineer at InDebted in Melbourne, working with Go, TypeScript and AWS. Creator of TrackMyLang."
+    />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap"
+      rel="stylesheet"
     />
 
     <!-- Open Graph -->
@@ -17,7 +28,7 @@
     <meta property="og:title" content="David Kevork | Software Engineer" />
     <meta
       property="og:description"
-      content="Software engineer building scalable systems, cloud architecture, and modern product engineering across payments, fintech, and high-throughput platforms."
+      content="Software engineer in Melbourne, working with Go, TypeScript and AWS."
     />
     <meta property="og:image" content="https://davidkevork.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -28,17 +39,9 @@
     <meta name="twitter:title" content="David Kevork | Software Engineer" />
     <meta
       name="twitter:description"
-      content="Software engineer building scalable systems, cloud architecture, and modern product engineering across payments, fintech, and high-throughput platforms."
+      content="Software engineer in Melbourne, working with Go, TypeScript and AWS."
     />
     <meta name="twitter:image" content="https://davidkevork.com/og-image.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <title>David Kevork | Software Engineer</title>
 
     <script type="application/ld+json">
       {
@@ -68,8 +71,9 @@
         ]
       }
     </script>
+    <title>David Kevork | Software Engineer</title>
   </head>
-  <body style="background: #0b0907">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
