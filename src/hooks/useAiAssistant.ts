@@ -130,7 +130,12 @@ export function useAiAssistant(onAsk?: (text: string) => void) {
           const streamed = reply.trimStart();
           updateLast((message) => ({ ...message, content: streamed }));
         }
-        if (!reply.trim()) throw new Error("Empty reply");
+        if (!reply.trim()) {
+          /* A blank reply isn't a session failure: keep the conversation
+             context, show the same fallback, let the next ask() retry. */
+          updateLast((message) => ({ ...message, content: FAILED_REPLY }));
+          return;
+        }
         const final = reply.trim();
         updateLast((message) => ({ ...message, content: final, linked: linkify(final) }));
       } catch (error) {

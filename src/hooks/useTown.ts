@@ -27,6 +27,9 @@ export interface TownController {
 export function useTown(onLandmark?: (key: TownKey) => void): TownController {
   const containerRef = useRef<HTMLDivElement>(null);
   const coinAtRef = useRef<Stop>(INITIAL_COIN);
+  /* The in-flight coin flight, cancelled when a new destination is picked
+     so two animations never fight over the transform. */
+  const flightRef = useRef<Animation | null>(null);
 
   useEffect(() => {
     const coin = containerRef.current?.querySelector("#coin");
@@ -47,11 +50,13 @@ export function useTown(onLandmark?: (key: TownKey) => void): TownController {
     const route: Stop[] = straight ? [from, to] : [from, [230, 230], to];
     const coin = container.querySelector("#coin");
     if (coin) (coin as SVGGElement).style.transform = placeCoin(to);
+    flightRef.current?.cancel();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      coin?.animate(
-        route.map((point) => ({ transform: placeCoin(point) })),
-        { duration: route.length * 330, easing: "ease-in-out" },
-      );
+      flightRef.current =
+        coin?.animate(
+          route.map((point) => ({ transform: placeCoin(point) })),
+          { duration: route.length * 330, easing: "ease-in-out" },
+        ) ?? null;
     }
     coinAtRef.current = to;
   }, []);
