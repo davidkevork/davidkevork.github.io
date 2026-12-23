@@ -2,6 +2,8 @@ import awsLogo from "../assets/amazon_web_services_logo.jpeg";
 
 export interface Certification {
   title: string;
+  shortTitle: string;
+  tier: "ASSOCIATE" | "SPECIALTY";
   issuer: string;
   issued: string;
   expires: string;
@@ -12,6 +14,8 @@ export interface Certification {
 export const certifications: Certification[] = [
   {
     title: "AWS Certified Developer – Associate",
+    shortTitle: "AWS Certified Developer",
+    tier: "ASSOCIATE",
     issuer: "Amazon Web Services (AWS)",
     issued: "May 2025",
     expires: "May 2028",
@@ -20,6 +24,8 @@ export const certifications: Certification[] = [
   },
   {
     title: "AWS Certified Security – Specialty",
+    shortTitle: "AWS Certified Security",
+    tier: "SPECIALTY",
     issuer: "Amazon Web Services (AWS)",
     issued: "Jan 2025",
     expires: "Jan 2028",
@@ -28,6 +34,8 @@ export const certifications: Certification[] = [
   },
   {
     title: "AWS Certified Solutions Architect – Associate",
+    shortTitle: "AWS Solutions Architect",
+    tier: "ASSOCIATE",
     issuer: "Amazon Web Services (AWS)",
     issued: "Oct 2024",
     expires: "Oct 2027",

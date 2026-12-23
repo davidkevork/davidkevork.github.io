@@ -2,11 +2,74 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="36x36" href="./public/icon.png" />
+    <link rel="icon" type="image/png" sizes="36x36" href="/icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0907" />
+    <link rel="canonical" href="https://davidkevork.com/" />
+    <meta
+      name="description"
+      content="David Kevork — software engineer building scalable systems, cloud architecture, and modern product engineering across payments, fintech, and high-throughput platforms."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://davidkevork.com/" />
+    <meta property="og:title" content="David Kevork | Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software engineer building scalable systems, cloud architecture, and modern product engineering across payments, fintech, and high-throughput platforms."
+    />
+    <meta property="og:image" content="https://davidkevork.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="David Kevork | Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software engineer building scalable systems, cloud architecture, and modern product engineering across payments, fintech, and high-throughput platforms."
+    />
+    <meta name="twitter:image" content="https://davidkevork.com/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <title>David Kevork | Software Engineer</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "David Kevork",
+        "url": "https://davidkevork.com/",
+        "jobTitle": "Software Engineer",
+        "image": "https://davidkevork.com/og-image.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Melbourne",
+          "addressCountry": "AU"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/david-kevork-b629a74a/",
+          "https://github.com/davidkevork"
+        ],
+        "knowsAbout": [
+          "Cloud Architecture",
+          "AWS",
+          "Go",
+          "Node.js",
+          "TypeScript",
+          "Payments",
+          "Fintech"
+        ]
+      }
+    </script>
   </head>
-  <body>
+  <body style="background: #0b0907">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

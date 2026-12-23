@@ -1,8 +1,251 @@
 @import "tailwindcss";
 
-@config "../tailwind.config.js";
+/* ── Design tokens (Tailwind v4 CSS-first config) ───────────────────────
+   Single accent (amber/gold) on a warm charcoal canvas. One display + one
+   body + one mono face. These become utilities: text-accent, bg-surface,
+   font-display… To re-theme, change --accent-rgb + the two accent colors. */
+@theme {
+  --color-bg: #0b0907;
+  --color-surface: #14110b;
+  --color-surface-2: #110d07;
 
-/* Additional global styles */
+  --color-accent: #f59e0b;
+  --color-accent-bright: #fbbf24;
+
+  --color-ink: #f7f3ec;
+  --color-text: #e9e4da;
+  --color-text-2: #b3ab9e;
+  --color-text-3: #8f877b;
+  --color-muted: #6b655c;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Non-utility tokens. --accent-rgb is the single source for every accent glow/
+   tint via rgb(var(--accent-rgb) / <alpha>). */
+:root {
+  --accent-rgb: 245 158 11;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --surface-raised: rgba(255, 255, 255, 0.03);
+  --accent-glow: rgb(var(--accent-rgb) / 0.25);
+  --btn-ink: #1a1206;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.3);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Shared component classes ───────────────────────────────────────── */
+@layer components {
+  /* Mono eyebrow — section label with accent numeral */
+  .dk-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--color-accent);
+  }
+
+  /* Surface card with calm hover lift */
+  .dk-card {
+    border: 1px solid var(--line);
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.012)
+    );
+    border-radius: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  .dk-card:hover {
+    border-color: rgb(var(--accent-rgb) / 0.32);
+    box-shadow: 0 18px 50px -24px var(--accent-glow);
+    transform: translateY(-2px);
+  }
+
+  /* Mono tech chip */
+  .dk-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+    color: var(--color-text-3);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-raised);
+    transition: border-color 0.25s, color 0.25s, transform 0.25s;
+  }
+  .dk-chip:hover {
+    border-color: rgb(var(--accent-rgb) / 0.5);
+    color: var(--color-ink);
+    transform: translateY(-2px);
+  }
+
+  /* Primary CTA — solid accent, calm lift */
+  .dk-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--btn-ink);
+    padding: 14px 26px;
+    border-radius: 12px;
+    background: var(--color-accent);
+    box-shadow: 0 8px 28px -10px var(--accent-glow);
+    transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+  }
+  .dk-btn:hover {
+    background: var(--color-accent-bright);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 44px -12px var(--accent-glow);
+  }
+
+  /* Ghost CTA — hairline, accent glow on hover */
+  .dk-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14.5px;
+    color: var(--color-text);
+    padding: 14px 26px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-raised);
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  }
+  .dk-btn-ghost:hover {
+    border-color: rgb(var(--accent-rgb) / 0.5);
+    background: rgb(var(--accent-rgb) / 0.06);
+    box-shadow: 0 0 22px -6px var(--accent-glow);
+  }
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────── */
+@keyframes dk-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dk-scrolldot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+/* ── Responsive helpers (Tailwind utilities don't cover these grids) ─── */
+.dk-two-col {
+  display: grid;
+  gap: 64px;
+  align-items: start;
+}
+.dk-about-col {
+  grid-template-columns: 0.92fr 1.3fr;
+}
+.dk-project-col {
+  grid-template-columns: 1.05fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.dk-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.dk-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.dk-nav-mobile-btn {
+  display: none;
+}
+
+@media (max-height: 820px) {
+  .dk-hero-scroll {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .dk-about-col,
+  .dk-project-col {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .dk-certs-grid {
+    grid-template-columns: 1fr;
+  }
+  .dk-nav-links {
+    display: none !important;
+  }
+  .dk-nav-mobile-btn {
+    display: inline-flex !important;
+  }
+  .dk-nav-cta {
+    display: none !important;
+  }
 }

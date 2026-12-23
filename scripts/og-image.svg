@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.8" cy="0.05" r="0.6">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0.1" cy="0.9" r="0.6">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#06070c"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <!-- DK badge -->
+  <rect x="80" y="80" width="64" height="64" rx="16" fill="url(#accent)"/>
+  <text x="112" y="123" font-family="Space Grotesk, Arial, sans-serif" font-size="30" font-weight="700" fill="#06070c" text-anchor="middle">DK</text>
+  <text x="162" y="122" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="600" fill="#e6e9f0">David Kevork</text>
+
+  <!-- Status -->
+  <circle cx="92" cy="196" r="6" fill="#22d3ee"/>
+  <text x="108" y="202" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="2" fill="#9aa3b6">MELBOURNE · AUSTRALIA — OPEN TO WORK</text>
+
+  <!-- Headline -->
+  <text x="78" y="300" font-family="Space Grotesk, Arial, sans-serif" font-size="82" font-weight="700" fill="#f4f6fb">Software engineer.</text>
+  <text x="78" y="390" font-family="Space Grotesk, Arial, sans-serif" font-size="82" font-weight="700" fill="url(#accent)">Cloud-native.</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="462" font-family="IBM Plex Sans, Arial, sans-serif" font-size="26" fill="#a3abbe">Product-minded · scalable systems, cloud architecture &amp; fintech</text>
+
+  <!-- Tags -->
+  <g font-family="JetBrains Mono, monospace" font-size="19" fill="#c7cedd">
+    <rect x="80" y="514" width="92" height="44" rx="9" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="126" y="542" text-anchor="middle">AWS</text>
+    <rect x="184" y="514" width="78" height="44" rx="9" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="223" y="542" text-anchor="middle">Go</text>
+    <rect x="274" y="514" width="118" height="44" rx="9" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="333" y="542" text-anchor="middle">Node.js</text>
+    <rect x="404" y="514" width="150" height="44" rx="9" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="479" y="542" text-anchor="middle">TypeScript</text>
+    <rect x="566" y="514" width="180" height="44" rx="9" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="656" y="542" text-anchor="middle">3× AWS Certified</text>
+  </g>
+</svg>
